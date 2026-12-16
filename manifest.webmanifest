@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Floripa · Guía de viaje",
+  "name": "Floripa · Tu viaje",
   "short_name": "Floripa",
-  "description": "Tu guía personal de Florianópolis: playas, trilhas, mapa, clima y agenda.",
+  "description": "Tu viaje en Florianópolis: playas, trilhas, gastronomía, pronóstico y agenda.",
   "lang": "es-AR",
   "start_url": "/",
   "scope": "/",
