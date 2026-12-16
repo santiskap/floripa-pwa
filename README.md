@@ -1,25 +1,36 @@
-# Floripa · Tu viaje (PWA)
+# Floripa · PWA personal
 
-## Publicar en Vercel
-1. Descomprimí este ZIP.
-2. Subí **el contenido** de esta carpeta a la raíz del repositorio GitHub.
-3. En Vercel importá el repositorio con Framework Preset **Other**, Build Command vacío y Output Directory `.`.
-4. Deploy. Abrí la URL HTTPS en el celular e instalá la PWA desde el menú del navegador.
+Guía de viaje para Florianópolis, optimizada para celular y desplegable en Vercel.
 
-## Cambios incluidos
-- Navegación por pantallas: Inicio, Playas, Trilhas, Comer, Pronóstico, Agenda y Explorar.
-- Conversor BRL → USD con cotización automática.
-- Voucher de vuelo guardado localmente en el dispositivo mediante IndexedDB.
-- Mapa general y mapa de restaurantes con Leaflet + CARTO, sin API key.
-- Trilhas con fotografías externas del recorrido o del paisaje de llegada.
-- Restaurantes ordenados por distancia, con barrio, tipo de cocina y rango de precio orientativo.
-- Pronóstico de clima y oleaje por playas/destinos. La temperatura media orientativa y el acceso a balneabilidad oficial quedan en las fichas de playa.
-- Agenda compacta en columnas.
+## Publicar / actualizar
 
-## A tener en cuenta
-- Fotos, mapas, cotización y pronósticos requieren conexión a internet. Las imágenes de restaurantes son ilustrativas; el enlace de cada local abre su ubicación y fotos publicadas.
-- Los rangos de precios son orientativos, no precios verificados en tiempo real.
-- El voucher se guarda solo en el navegador/dispositivo donde lo cargues; no se sincroniza ni se sube a un servidor.
-- La agenda y favoritos también son locales.
-- El mapa no requiere API key: usa mosaicos públicos de CARTO/OpenStreetMap.
-- El asistente de IA todavía no está integrado.
+1. Subí el contenido de esta carpeta a la raíz del repositorio GitHub `floripa-pwa`.
+2. Confirmá los cambios con **Commit changes**.
+3. Vercel detecta el commit y vuelve a desplegar el sitio.
+
+Configuración Vercel: Framework Preset `Other`, Build Command vacío, Output Directory `.` y Root Directory `/`.
+
+## Funciones
+
+- Secciones independientes: Inicio, Playas, Trilhas, Comer, Agenda y Explorar.
+- Mapas Leaflet con mosaicos de OpenStreetMap, sin API key; requieren conexión.
+- Conversor BRL → USD con cotización consultada en Frankfurter (sin API key).
+- Acceso rápido a la dirección del alojamiento.
+- Vuelos: resumen de tramos y almacenamiento local del voucher en IndexedDB del dispositivo.
+- Fotos con imágenes alternativas si falla la fuente original.
+- Agenda y favoritos guardados localmente en cada dispositivo.
+
+## Privacidad del voucher
+
+No subas el PDF del pasaje a un repositorio público. El voucher contiene nombres y datos de identificación/reserva. Descargalo en el teléfono y cargalo desde **Vuelos / voucher → Guardar voucher en este teléfono**. El archivo queda en el almacenamiento local del navegador y no se envía a GitHub ni a Vercel. Si borrás los datos del navegador, puede perderse.
+
+## Límites
+
+- Los mapas, fotos y conversión de moneda necesitan internet.
+- Las fotos remotas pueden cambiar o dejar de estar disponibles; hay imágenes alternativas.
+- La agenda, favoritos y voucher se guardan por dispositivo; no se sincronizan entre teléfonos.
+- El conversor usa una cotización de referencia, no una cotización bancaria ni de tarjeta.
+
+
+### Mapa actualizado
+La app usa MapLibre GL JS con el estilo Positron de OpenFreeMap (`https://tiles.openfreemap.org/styles/positron`) a través del adaptador oficial MapLibre GL Leaflet. No usa `tile.openstreetmap.org`, CARTO ni una API key. Se requiere conexión a internet. Atribución cartográfica incluida por el estilo.
